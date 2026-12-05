@@ -1,8 +1,8 @@
 {
-  "dataset": "synthetic-v0.1.0",
-  "scenarios": 19,
-  "events": 33,
-  "true_positives": 7,
+  "dataset": "synthetic-v0.2.0",
+  "scenarios": 42,
+  "events": 79,
+  "true_positives": 15,
   "false_positives": 0,
   "false_negatives": 0,
   "precision": 1.0,
@@ -147,6 +147,176 @@
     },
     {
       "scenario": "D06-failed",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "scenario": "D07-positive",
+      "expected": [
+        "D07"
+      ],
+      "actual": [
+        "D07"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "D07-ipv6-all-traffic",
+      "expected": [
+        "D07"
+      ],
+      "actual": [
+        "D07"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "D07-internal-cidr",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "scenario": "D07-public-web",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "scenario": "D07-failed",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "scenario": "D08-external-account",
+      "expected": [
+        "D08"
+      ],
+      "actual": [
+        "D08"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "D08-wildcard",
+      "expected": [
+        "D08"
+      ],
+      "actual": [
+        "D08"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "D08-same-account",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "scenario": "D08-service",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "scenario": "D08-unchanged-external",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "scenario": "D08-trusted-partner",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "scenario": "D09-positive",
+      "expected": [
+        "D09"
+      ],
+      "actual": [
+        "D09"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "D09-approved",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "scenario": "D09-failed",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "scenario": "D10-burst",
+      "expected": [
+        "D10"
+      ],
+      "actual": [
+        "D10"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "D10-below-baseline",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "scenario": "D10-spread-out",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "scenario": "D11-positive",
+      "expected": [
+        "D11"
+      ],
+      "actual": [
+        "D11"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "D11-unprotected-key",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "scenario": "D11-maintenance",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "scenario": "D12-positive",
+      "expected": [
+        "D12"
+      ],
+      "actual": [
+        "D12"
+      ],
+      "passed": true
+    },
+    {
+      "scenario": "D12-no-privilege-change",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "scenario": "D12-outside-window",
       "expected": [],
       "actual": [],
       "passed": true

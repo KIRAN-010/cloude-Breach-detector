@@ -13,3 +13,8 @@ replay.*
 output/
 
 backend.hcl
+feed.jsonl
+*.health.json
+health.json
+response-audit.jsonl
+stream.sqlite3*

@@ -1,5 +1,7 @@
-<!-- Optional local replay adapter: merge inside ossec_config. -->
+<!-- Merge inside ossec_config.
+     Live: the append-only feed written by breach-stream (deploy/cloude-breach-stream.service).
+     Only the cbd service account may write /var/log/cloude-breach. -->
 <localfile>
-  <location>/var/log/cloude-breach/replay.jsonl</location>
+  <location>/var/log/cloude-breach/feed.jsonl</location>
   <log_format>json</log_format>
 </localfile>

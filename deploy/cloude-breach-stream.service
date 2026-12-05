@@ -1,0 +1,21 @@
+# systemd unit for the Wazuh host. Install the package into /opt/cbd/venv first.
+[Unit]
+Description=Cloude breach detection incremental CloudTrail feed
+After=network-online.target
+
+[Service]
+User=cbd
+Group=cbd
+ExecStart=/opt/cbd/venv/bin/breach-stream --input-dir /var/lib/cbd/cloudtrail --feed /var/log/cloude-breach/feed.jsonl \
+  --database /var/lib/cbd/stream.sqlite3 --health /var/lib/cbd/health.json --config /etc/cbd/config.json --interval 60
+Restart=on-failure
+RestartSec=30
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/cbd /var/log/cloude-breach
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target
