@@ -1,2 +1,2 @@
-"""Cloud breach detection lab: offline evidence processing, not a production SIEM."""
-__version__ = '0.1.0'
+"""Cloud breach detection lab: CloudTrail enrichment, correlation, cases and gated response."""
+__version__ = '0.2.0'

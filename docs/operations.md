@@ -9,7 +9,8 @@ All cloud exercises require operator-owned lab credentials. No destructive cloud
 | Expired collector credentials | Check STS identity as Wazuh service user | Restore short-lived provider refresh, never embed keys | New S3 object read succeeds |
 | Index unavailable | Check cluster health, manager queue and disk | Restore indexer and replay preserved source with dedup strategy | Event/alert counts and timestamps match expected results |
 | Disk full | Check database/index/archive growth | Stop ingestion safely, extend bounded storage or apply approved retention | Resume and check backlog; no silent gaps |
-| Noisy D06 alerts | Compare access-control changes to approved maintenance | Tune an explicit workflow/resource after review | Run positive/negative fixtures and record lost coverage |
+| Feed stalled | Read `health.json`: `event_lag_seconds`, `files_failed`, `last_success`; check `journalctl -u cloude-breach-stream` | Fix the sync job or quarantined file, then restart the service. Processed files are skipped by SHA-256 | Lag falls and new alerts appear in Wazuh |
+| Noisy D06 alerts | Compare access-control changes to approved maintenance | Add an expiring, approved suppression in the config (rule + exact actor/resource) | Run positive/negative fixtures and record lost coverage |
 | Unexpected costs | Inspect budget and billing by service/region | Disable unnecessary data selectors after documenting coverage loss | Confirm lower usage and updated coverage manifest |
 | Integrity failure | Review digest intervals, missing files and validation output | Preserve evidence, investigate archive permissions and delivery | Revalidate; never mark missing evidence as verified |
 

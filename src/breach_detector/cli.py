@@ -1,29 +1,31 @@
 import argparse
 import json
 from pathlib import Path
+from . import config as config_module
 from .engine import Engine, timestamp
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description='Replay sanitized CloudTrail fixtures; does not call AWS')
     parser.add_argument('input', type=Path)
     parser.add_argument('--database', default='replay.sqlite3')
     parser.add_argument('--output', type=Path, default=Path('replay.jsonl'))
     parser.add_argument('--received-at', help='ISO8601 collection time; fixture evaluation only')
-    args = parser.parse_args()
+    parser.add_argument('--config', type=Path, help='operator configuration JSON (see config.example.json)')
+    args = parser.parse_args(argv)
     if args.input.stat().st_size > 10 * 1024 * 1024:
         parser.error('input exceeds 10 MiB; split into bounded batches')
     records = json.loads(args.input.read_text())['Records']
     if not isinstance(records, list):
         parser.error('Records must be an array')
-    # A replay batch is sorted by event time; a streaming watermark is not implemented.
+    # A replay batch is sorted by event time. For unattended incremental feeds use breach-stream.
     valid, invalid = [], []
     for record in records:
         try:
             valid.append((timestamp(record['eventTime']), record))
         except (KeyError, TypeError, ValueError, AttributeError):
             invalid.append(record)
-    engine = Engine(args.database)
+    engine = Engine(args.database, config_module.load(args.config))
     errors = []
     for record in [r for _, r in sorted(valid, key=lambda x: x[0])] + invalid:
         result = engine.process(record, f'fixture://{args.input.name}', args.received_at)

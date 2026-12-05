@@ -3,7 +3,8 @@ from pathlib import Path
 from breach_detector.cases import create, transition, response_dry_run
 from breach_detector.engine import Engine
 
-out = Path('output'); out.mkdir(exist_ok=True)
+out = Path('output')
+out.mkdir(exist_ok=True)
 records = json.loads(Path('fixtures/demo.json').read_text())['Records']
 engine = Engine()
 alerts = [engine.process(e, received_at='2026-10-28T10:10:00Z') for e in records]

@@ -126,5 +126,159 @@
     "expected_rules": [],
     "telemetry": "CloudTrail management events",
     "synthetic": true
+  },
+  {
+    "scenario": "D07-positive",
+    "expected_rules": [
+      "D07"
+    ],
+    "telemetry": "CloudTrail management events",
+    "synthetic": true
+  },
+  {
+    "scenario": "D07-ipv6-all-traffic",
+    "expected_rules": [
+      "D07"
+    ],
+    "telemetry": "CloudTrail management events",
+    "synthetic": true
+  },
+  {
+    "scenario": "D07-internal-cidr",
+    "expected_rules": [],
+    "telemetry": "CloudTrail management events",
+    "synthetic": true
+  },
+  {
+    "scenario": "D07-public-web",
+    "expected_rules": [],
+    "telemetry": "CloudTrail management events",
+    "synthetic": true
+  },
+  {
+    "scenario": "D07-failed",
+    "expected_rules": [],
+    "telemetry": "CloudTrail management events",
+    "synthetic": true
+  },
+  {
+    "scenario": "D08-external-account",
+    "expected_rules": [
+      "D08"
+    ],
+    "telemetry": "CloudTrail management events",
+    "synthetic": true
+  },
+  {
+    "scenario": "D08-wildcard",
+    "expected_rules": [
+      "D08"
+    ],
+    "telemetry": "CloudTrail management events",
+    "synthetic": true
+  },
+  {
+    "scenario": "D08-same-account",
+    "expected_rules": [],
+    "telemetry": "CloudTrail management events",
+    "synthetic": true
+  },
+  {
+    "scenario": "D08-service",
+    "expected_rules": [],
+    "telemetry": "CloudTrail management events",
+    "synthetic": true
+  },
+  {
+    "scenario": "D08-unchanged-external",
+    "expected_rules": [],
+    "telemetry": "CloudTrail management events",
+    "synthetic": true
+  },
+  {
+    "scenario": "D08-trusted-partner",
+    "expected_rules": [],
+    "telemetry": "CloudTrail management events",
+    "synthetic": true
+  },
+  {
+    "scenario": "D09-positive",
+    "expected_rules": [
+      "D09"
+    ],
+    "telemetry": "CloudTrail management events",
+    "synthetic": true
+  },
+  {
+    "scenario": "D09-approved",
+    "expected_rules": [],
+    "telemetry": "CloudTrail management events",
+    "synthetic": true
+  },
+  {
+    "scenario": "D09-failed",
+    "expected_rules": [],
+    "telemetry": "CloudTrail management events",
+    "synthetic": true
+  },
+  {
+    "scenario": "D10-burst",
+    "expected_rules": [
+      "D10"
+    ],
+    "telemetry": "CloudTrail S3 data events",
+    "synthetic": true
+  },
+  {
+    "scenario": "D10-below-baseline",
+    "expected_rules": [],
+    "telemetry": "CloudTrail S3 data events",
+    "synthetic": true
+  },
+  {
+    "scenario": "D10-spread-out",
+    "expected_rules": [],
+    "telemetry": "CloudTrail S3 data events",
+    "synthetic": true
+  },
+  {
+    "scenario": "D11-positive",
+    "expected_rules": [
+      "D11"
+    ],
+    "telemetry": "CloudTrail management events",
+    "synthetic": true
+  },
+  {
+    "scenario": "D11-unprotected-key",
+    "expected_rules": [],
+    "telemetry": "CloudTrail management events",
+    "synthetic": true
+  },
+  {
+    "scenario": "D11-maintenance",
+    "expected_rules": [],
+    "telemetry": "CloudTrail management events",
+    "synthetic": true
+  },
+  {
+    "scenario": "D12-positive",
+    "expected_rules": [
+      "D12"
+    ],
+    "telemetry": "CloudTrail S3 data events",
+    "synthetic": true
+  },
+  {
+    "scenario": "D12-no-privilege-change",
+    "expected_rules": [],
+    "telemetry": "CloudTrail S3 data events",
+    "synthetic": true
+  },
+  {
+    "scenario": "D12-outside-window",
+    "expected_rules": [],
+    "telemetry": "CloudTrail S3 data events",
+    "synthetic": true
   }
 ]

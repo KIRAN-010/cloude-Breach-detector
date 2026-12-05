@@ -5,15 +5,33 @@ permissions:
 jobs:
   offline:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.12', '3.13']
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Python tests and artifact validation
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Lint
+        run: |
+          python -m pip install --disable-pip-version-check 'ruff==0.16.9'
+          ruff check .
+      - name: Tests, artifact validation, evaluation and benchmark
         env:
           PYTHONPATH: src
         run: |
-          python3 -m unittest discover -s tests -v
-          python3 scripts/validate_repository.py
-          python3 scripts/evaluate.py
+          python -m unittest discover -s tests -v
+          python scripts/validate_repository.py
+          python scripts/evaluate.py
+          python scripts/benchmark.py --no-write
+      - name: Package builds and entry points install
+        run: |
+          python -m pip install --disable-pip-version-check .
+          breach-replay --help >/dev/null
+          breach-stream --help >/dev/null
+          breach-respond --help >/dev/null
       - name: Reject obvious credential patterns
         run: |
           if git grep -nE '(AKIA|ASIA)[A-Z0-9]{16}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY' -- ':!*.yml'; then

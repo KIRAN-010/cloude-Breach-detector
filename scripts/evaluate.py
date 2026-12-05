@@ -20,7 +20,7 @@ for s in scenarios:
     fn += sum((e - a).values())
     rows.append(dict(scenario=s['name'], expected=s['expected'], actual=actual, passed=actual == s['expected']))
     engine.close()
-report = dict(dataset='synthetic-v0.1.0', scenarios=len(rows), events=sum(len(s['events']) for s in scenarios),
+report = dict(dataset='synthetic-v0.2.0', scenarios=len(rows), events=sum(len(s['events']) for s in scenarios),
               true_positives=tp, false_positives=fp, false_negatives=fn,
               precision=tp/(tp+fp) if tp+fp else None, recall=tp/(tp+fn) if tp+fn else None,
               limitations='Small hand-authored fixture set; Python semantics only. Does not establish Wazuh behavior or real-world accuracy.', results=rows)

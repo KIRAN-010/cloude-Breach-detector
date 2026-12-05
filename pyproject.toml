@@ -4,13 +4,26 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cloude-breach-detection"
-version = "0.1.0"
-description = "Reproducible AWS CloudTrail and Wazuh security lab"
+version = "0.2.0"
+description = "AWS CloudTrail and Wazuh breach-detection lab: twelve detections, correlation, cases and approval-gated response"
+readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
 
+[project.optional-dependencies]
+aws = ["boto3>=1.35,<2"]
+
 [project.scripts]
 breach-replay = "breach_detector.cli:main"
+breach-stream = "breach_detector.stream:main"
+breach-respond = "breach_detector.respond_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B"]
